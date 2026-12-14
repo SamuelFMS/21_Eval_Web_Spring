@@ -7,6 +7,18 @@
 </head>
 <body>
 <main layout:fragment="content">
+    <form method="get" th:action="@{/movies}" class="row g-3 mb-4">
+        <div class="col-md-5">
+            <input type="text" name="keyword" class="form-control"
+                   placeholder="Rechercher un cinéma..."
+                   th:value="${movieSearch.keyword}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-danger w-100">
+                Rechercher
+            </button>
+        </div>
+    </form>
     <h1>Liste des Films</h1>
     <div th:each="movie : ${movies}">
         <h2 th:text="${movie.title}"></h2>
