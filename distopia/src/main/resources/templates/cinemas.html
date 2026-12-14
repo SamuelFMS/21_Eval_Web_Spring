@@ -3,3 +3,15 @@
     <h2 th:text="${cinema.name}"></h2>
     <p th:text="${cinema.city.name}"></p>
 </div>
+<nav th:if="${cinemas.totalPages > 0}">
+    <ul class="pagination">
+        <li class="page-item"
+            th:each="i : ${#numbers.sequence(0, cinemas.totalPages-1)}"
+            th:classappend="${i == cinemas.number ? 'active' : ''}">
+            <a class="page-link"
+               th:href="@{/(page=${i})}"
+               th:text="${i + 1}">
+            </a>
+        </li>
+    </ul>
+</nav>
