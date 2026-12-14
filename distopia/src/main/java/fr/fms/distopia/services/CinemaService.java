@@ -14,6 +14,9 @@ import org.springframework.stereotype.Service;
 public class CinemaService {
     private final CinemaRepository cinemaRepository;
     public Page<Cinema> getCinemas(CinemaSearch cinemaSearch) {
-        return cinemaRepository.findAll(PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
+        if(cinemaSearch.getCity().isBlank()) {
+            return cinemaRepository.findByNameContains(cinemaSearch.getKeyword(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
+        }
+        return cinemaRepository.findByNameContainsAndCity_Name(cinemaSearch.getKeyword(), cinemaSearch.getCity(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
     }
 }
