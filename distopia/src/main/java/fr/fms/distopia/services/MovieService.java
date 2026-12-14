@@ -14,6 +14,6 @@ import org.springframework.stereotype.Service;
 public class MovieService {
     private final MovieRepository movieRepository;
     public Page<Movie> getMovies(MovieSearch movieSearch) {
-        return movieRepository.findAll(PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
+        return movieRepository.findByTitleContains(movieSearch.getKeyword() ,PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
     }
 }
