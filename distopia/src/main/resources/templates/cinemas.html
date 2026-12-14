@@ -1,3 +1,12 @@
+<!Doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Nos Cinemas</title>
+</head>
+<body>
+<main layout:fragment="content">
 <h1>Liste des cinémas</h1>
 <div th:each="cinema : ${cinemas}">
     <h2 th:text="${cinema.name}"></h2>
@@ -15,3 +24,6 @@
         </li>
     </ul>
 </nav>
+</main>
+</body>
+</html>
