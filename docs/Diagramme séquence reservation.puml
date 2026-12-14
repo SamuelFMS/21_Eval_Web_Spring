@@ -1,0 +1,31 @@
+@startuml
+title Cas d'utilisation: Réserver une séance
+
+actor Client
+participant ReservationController as Controller
+participant ReservationService as Service
+participant SeanceRepository as SeanceRepo
+participant ReservationRepository as ReservationRepo
+
+Client -> Controller : Réserver une séance
+activate Controller
+Controller -> Service : reserver(clientId, seanceId, nbPlaces)
+activate Service
+Service -> SeanceRepo : findById(seanceId)
+SeanceRepo --> Service : Séance
+
+Service -> Service : Vérifier les places disponibles
+
+alt Places disponibles
+    Service -> Service : Créer la réservation
+    Service -> ReservationRepo : save(reservation)
+    ReservationRepo --> Service : Réservation créée
+    Service --> Controller : Confirmation
+else Places insuffisantes
+    Service --> Controller : Erreur
+end
+
+deactivate Service
+Controller --> Client : Afficher le résultat
+deactivate Controller
+@enduml
