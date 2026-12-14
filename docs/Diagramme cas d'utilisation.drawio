@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="LrTstSLVklNK-rjbbyX4">
+    <mxGraphModel dx="858" dy="490" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="490" width="530" x="140" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-5" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="Administrateur" vertex="1">
+          <mxGeometry height="60" width="30" x="70" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-6" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="Utilisateur" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter les cinémas" vertex="1">
+          <mxGeometry height="50" width="110" x="210" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Réserver une séance" vertex="1">
+          <mxGeometry height="50" width="110" x="210" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter les séances" vertex="1">
+          <mxGeometry height="50" width="110" x="210" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gérer un cinéma" vertex="1">
+          <mxGeometry height="40" width="110" x="210" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gérer une séance" vertex="1">
+          <mxGeometry height="40" width="110" x="210" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-14" edge="1" parent="1" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Extends">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="90" y="410" as="sourcePoint" />
+            <mxPoint x="80" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-15" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="s&#39;authentifier" vertex="1">
+          <mxGeometry height="40" width="130" x="460" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-16" edge="1" parent="1" source="s7ZHMMLlGHfPlFRpO4L9-13" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="s7ZHMMLlGHfPlFRpO4L9-15" value="&amp;lt;&amp;lt; Include &amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" x="-0.0036" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="310" y="470" as="sourcePoint" />
+            <mxPoint x="470" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-17" edge="1" parent="1" source="s7ZHMMLlGHfPlFRpO4L9-12" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="s7ZHMMLlGHfPlFRpO4L9-15" value="&amp;lt;&amp;lt; Include &amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" x="-0.0036" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="360" y="498" as="sourcePoint" />
+            <mxPoint x="514" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-18" edge="1" parent="1" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s7ZHMMLlGHfPlFRpO4L9-13" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="100" y="460" as="sourcePoint" />
+            <mxPoint x="260" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-19" edge="1" parent="1" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s7ZHMMLlGHfPlFRpO4L9-12" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="100" y="460" as="sourcePoint" />
+            <mxPoint x="190" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-20" edge="1" parent="1" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s7ZHMMLlGHfPlFRpO4L9-9" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="100" y="210" as="sourcePoint" />
+            <mxPoint x="270" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-21" edge="1" parent="1" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="s7ZHMMLlGHfPlFRpO4L9-10" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="100" y="210" as="sourcePoint" />
+            <mxPoint x="320" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s7ZHMMLlGHfPlFRpO4L9-22" edge="1" parent="1" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s7ZHMMLlGHfPlFRpO4L9-7" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="100" y="210" as="sourcePoint" />
+            <mxPoint x="310" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
