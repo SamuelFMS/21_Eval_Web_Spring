@@ -1,0 +1,28 @@
+<!Doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Nos Films</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <h1>Liste des Films</h1>
+    <div th:each="movie : ${movies}">
+        <h2 th:text="${movie.title}"></h2>
+    </div>
+    <nav th:if="${movies.totalPages > 0}">
+        <ul class="pagination">
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, movies.totalPages-1)}"
+                th:classappend="${i == movies.number ? 'active' : ''}">
+                <a class="page-link"
+                   th:href="@{/movies(page=${i})}"
+                   th:text="${i + 1}">
+                </a>
+            </li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>
