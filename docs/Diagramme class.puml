@@ -1,0 +1,50 @@
+@startuml classDiagram
+
+class Role {
+    - id : Long
+    - nameRole : String
+}
+
+class Client {
+    - id : Long
+    - username : String
+    - password : String
+}
+
+class Reservation {
+    - id : Long
+    - dateReservation : LocalDateTime
+    - nombrePlaces : int
+}
+
+class Ville {
+    - id : Long
+    - nomVille : String
+}
+
+class Cinema {
+    - id : Long
+    - nomCinema : String
+    - lieuCinema : String
+}
+
+class Seance {
+    - id : Long
+    - dateSeance : LocalDateTime
+    - nombreDePlaces : int
+}
+
+class Film {
+    - id : Long
+    - titre : String
+    - duree : int
+}
+
+Role "1" -- "0..*" Client
+Client "1" -- "0..*" Reservation
+Seance "1" -- "0..*" Reservation
+Ville "1" -- "0..*" Cinema
+Cinema "1" -- "0..*" Seance
+Film "1" -- "0..*" Seance
+
+@enduml
