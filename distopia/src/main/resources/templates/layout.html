@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>distopia</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<nav class="navbar bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            distopia
+        </a>
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" th:href="@{/movie}">
+                Films
+            </a>
+        </div>
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" th:href="@{/login}" th:if="${session.clientUsername == null}">
+                Se connecter
+            </a>
+            <p class="nav-link" th:if="${session.clientUsername != null}"
+               th:text="${session.clientUsername}"></p>
+            <form method="post" th:action="@{/logout}" th:if="${session.clientUsername != null}">
+                <button type="submit" class="nav-link" >
+                    Se deconnecter
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+<main class="container mt-4"
+      layout:fragment="content">
+
+</main>
+<footer class="container mt-4 text-secondary">
+    Distopia - FMS Academy
+</footer>
+</body>
