@@ -2,18 +2,23 @@ package fr.fms.distopia;
 
 import fr.fms.distopia.dao.CinemaRepository;
 import fr.fms.distopia.dao.CityRepository;
+import fr.fms.distopia.dao.MovieRepository;
 import fr.fms.distopia.entities.Cinema;
 import fr.fms.distopia.entities.City;
+import fr.fms.distopia.entities.Movie;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.time.LocalTime;
 
 @SpringBootApplication
 @RequiredArgsConstructor
 public class DistopiaApplication implements CommandLineRunner {
 	private final CityRepository cityRepository;
 	private final CinemaRepository cinemaRepository;
+	private final MovieRepository movieRepository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(DistopiaApplication.class, args);
@@ -49,5 +54,18 @@ public class DistopiaApplication implements CommandLineRunner {
 		cinemaRepository.save(cinemaLeRexParis);
 		cinemaRepository.save(cinemaLeLuxeParis);
 		cinemaRepository.save(cinemaLePaxParis);
+
+		Movie lesEvades = new Movie(null,"Les Évadés", LocalTime.of(2, 0), null);
+		Movie leParrain =  new Movie(null,"Le Parrain", LocalTime.of(3, 0), null);
+		Movie laListeDeSchindler = new Movie(null,"La Liste de Schindler", LocalTime.of(1, 50), null);
+		Movie forrestGump =  new Movie(null,"Forrest Gump", LocalTime.of(2, 30), null);
+		Movie newSpiderMan = new Movie(null,"New Spider Man", LocalTime.of(2, 20), null);
+		Movie interstellar =  new Movie(null,"Interstellar", LocalTime.of(3, 0), null);
+		movieRepository.save(lesEvades);
+		movieRepository.save(leParrain);
+		movieRepository.save(laListeDeSchindler);
+		movieRepository.save(forrestGump);
+		movieRepository.save(newSpiderMan);
+		movieRepository.save(interstellar);
 	}
 }
