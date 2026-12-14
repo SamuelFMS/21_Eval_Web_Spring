@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class CinemaSearch {
     private int page = 0;
-    private int pageSize = 10;
+    private int pageSize = 5;
     private String keyword = "";
     private String city = "";
 }
