@@ -40,7 +40,7 @@
             th:each="i : ${#numbers.sequence(0, cinemas.totalPages-1)}"
             th:classappend="${i == cinemas.number ? 'active' : ''}">
             <a class="page-link"
-               th:href="@{/(page=${i})}"
+               th:href="@{/(page=${i}, keyword=${cinemaSearch.keyword}, city=${cinemaSearch.city})}"
                th:text="${i + 1}">
             </a>
         </li>
