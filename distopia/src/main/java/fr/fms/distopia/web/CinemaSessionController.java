@@ -42,4 +42,9 @@ public class CinemaSessionController {
         cinemaSessionService.saveCinemaSession(cinemaSession);
         return "redirect:/";
     }
+
+    @GetMapping("/cinema-session")
+    public String cinemaSession(Model model) {
+        return  "cinema-session";
+    }
 }
