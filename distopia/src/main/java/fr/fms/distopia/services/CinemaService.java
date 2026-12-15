@@ -24,4 +24,7 @@ public class CinemaService {
     public List<Cinema> findAll(){
         return cinemaRepository.findAll();
     }
+    public Cinema findById(long id){
+        return cinemaRepository.findById(id).orElse(null);
+    }
 }
