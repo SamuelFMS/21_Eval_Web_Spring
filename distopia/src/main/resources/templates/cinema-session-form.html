@@ -13,23 +13,27 @@
         <input type="hidden" th:field="*{id}" />
         <div class="mb-3">
             <label for="date-debut" class="form-label">Date de la séance</label>
-            <input type="datetime-local" class="form-control" id="date-debut" th:field="*{startTime}">
+            <input type="datetime-local" class="form-control" id="date-debut" th:field="*{startTime}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{startTime}"></div>
         </div>
         <div class="mb-3">
             <label for="movie" class="form-label">Film</label>
-            <select class="form-select" id="movie" th:field="*{movie}">
+            <select class="form-select" id="movie" th:field="*{movie}" th:errorclass="is-invalid">
                 <option th:each="movie : ${movies}" th:value="${movie.id}" th:text="${movie.title}"></option>
             </select>
+            <div class="invalid-feedback" th:errors="*{movie}"></div>
         </div>
         <div class="mb-3">
             <label for="cinema" class="form-label">Cinéma</label>
-            <select class="form-select" id="cinema" th:field="*{cinema}">
+            <select class="form-select" id="cinema" th:field="*{cinema}" th:errorclass="is-invalid">
                 <option th:each="c : ${cinemas}" th:value="${c.id}" th:text="${c.name+' ('+c.city.name+')'}"></option>
             </select>
+            <div class="invalid-feedback" th:errors="*{cinema}"></div>
         </div>
         <div class="mb-3">
             <label for="maxSeats" class="form-label">Nombre de sieges</label>
-            <input type="number" step=1 class="form-control" id="maxSeats" th:field="*{maxSeats}">
+            <input type="number" step=1 class="form-control" id="maxSeats" th:field="*{maxSeats}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{maxSeats}"></div>
         </div>
         <button type="submit" class="btn btn-primary">Enregistrer</button>
     </form>
