@@ -1,5 +1,6 @@
 package fr.fms.distopia.web;
 
+import fr.fms.distopia.dto.CinemaSessionSearch;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.time.LocalTime;
 
 @Controller
 @RequiredArgsConstructor
@@ -44,7 +44,10 @@ public class CinemaSessionController {
     }
 
     @GetMapping("/cinema-session")
-    public String cinemaSession(Model model) {
+    public String cinemaSession(Model model,
+                                @ModelAttribute CinemaSessionSearch cinemaSessionSearch) {
+        model.addAttribute("cinemaSessions", cinemaSessionService.getCinemaSessions(cinemaSessionSearch));
+        model.addAttribute("cinemaSessionsSearch", cinemaSessionSearch);
         return  "cinema-session";
     }
 }
