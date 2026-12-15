@@ -3,6 +3,7 @@ package fr.fms.distopia.web;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
+import fr.fms.distopia.services.MovieService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,5 +29,16 @@ public class CinemaSessionController {
         model.addAttribute("cinemas", cinemaService.findAll());
         model.addAttribute("movies", movieService.findAll());
         return "cinema-session-form";
+    }
+
+    @PostMapping("/cinema-session-save")
+    public String saveCinemaSession(@ModelAttribute CinemaSession cinemaSession, BindingResult bindingResult) {
+        LocalTime duration = cinemaSession.getMovie().getDuration();
+        cinemaSession.setEndTime(cinemaSession.getStartTime().plusHours(duration.getHour()).plusMinutes(duration.getMinute()).plusSeconds(duration.getSecond()));
+        if(bindingResult.hasErrors()) {
+            return "cinema-session-form";
+        }
+        cinemaSessionService.saveCinemaSession(cinemaSession);
+        return "redirect:/";
     }
 }
