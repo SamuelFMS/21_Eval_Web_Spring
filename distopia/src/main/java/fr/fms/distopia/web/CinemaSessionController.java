@@ -4,6 +4,7 @@ import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
 import fr.fms.distopia.services.MovieService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -32,8 +33,10 @@ public class CinemaSessionController {
     }
 
     @PostMapping("/cinema-session-save")
-    public String saveCinemaSession(@ModelAttribute CinemaSession cinemaSession, BindingResult bindingResult) {
+    public String saveCinemaSession(Model model, @ModelAttribute @Valid CinemaSession cinemaSession, BindingResult bindingResult) {
         if(bindingResult.hasErrors()) {
+            model.addAttribute("cinemas", cinemaService.findAll());
+            model.addAttribute("movies", movieService.findAll());
             return "cinema-session-form";
         }
         cinemaSessionService.saveCinemaSession(cinemaSession);
