@@ -33,8 +33,6 @@ public class CinemaSessionController {
 
     @PostMapping("/cinema-session-save")
     public String saveCinemaSession(@ModelAttribute CinemaSession cinemaSession, BindingResult bindingResult) {
-        LocalTime duration = cinemaSession.getMovie().getDuration();
-        cinemaSession.setEndTime(cinemaSession.getStartTime().plusHours(duration.getHour()).plusMinutes(duration.getMinute()).plusSeconds(duration.getSecond()));
         if(bindingResult.hasErrors()) {
             return "cinema-session-form";
         }

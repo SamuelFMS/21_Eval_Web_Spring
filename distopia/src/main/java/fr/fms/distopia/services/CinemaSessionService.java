@@ -5,6 +5,8 @@ import fr.fms.distopia.entities.CinemaSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalTime;
+
 @Service
 @RequiredArgsConstructor
 public class CinemaSessionService {
@@ -16,6 +18,12 @@ public class CinemaSessionService {
     }
 
     public void saveCinemaSession(CinemaSession cinemaSession) {
+        if(cinemaSession.getEndTime() == null) {
+            LocalTime duration = cinemaSession.getMovie().getDuration();
+            if(duration != null && cinemaSession.getStartTime() != null) {
+                cinemaSession.setEndTime(cinemaSession.getStartTime().plusHours(duration.getHour()).plusMinutes(duration.getMinute()).plusSeconds(duration.getSecond()));
+            }
+        }
         cinemaSessionRepository.save(cinemaSession);
     }
 }
