@@ -1,0 +1,30 @@
+<!Doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Creation d'une session</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <form th:action="@{/cinema-save}"
+          th:object="${cinema}"
+          method="post">
+        <input type="hidden" th:field="*{id}" />
+        <div class="mb-3">
+            <label for="name-cinema" class="form-label">Nom du cinéma</label>
+            <input type="text" class="form-control" id="name-cinema" th:field="*{name}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{name}"></div>
+        </div>
+        <div class="mb-3">
+            <label for="city" class="form-label">Ville</label>
+            <select class="form-select" id="city" th:field="*{city}" th:errorclass="is-invalid">
+                <option th:each="city : ${cities}" th:value="${city.id}" th:text="${city.name}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{city}"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+</main>
+</body>
+</html>
