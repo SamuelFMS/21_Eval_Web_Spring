@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,12 +24,16 @@ public class CinemaSession {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotNull
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    @Positive(message = "Le nombre de places doit être supérieur à 0")
     private int maxSeats;
     @ManyToOne
+    @NotNull
     private Cinema cinema;
     @ManyToOne
+    @NotNull
     private Movie movie;
     @OneToMany(mappedBy = "cinemaSession")
     @ToString.Exclude
