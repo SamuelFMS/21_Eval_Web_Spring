@@ -27,4 +27,8 @@ public class CinemaService {
     public Cinema findById(long id){
         return cinemaRepository.findById(id).orElse(null);
     }
+
+    public void saveCinema(Cinema cinema) {
+        cinemaRepository.save(cinema);
+    }
 }
