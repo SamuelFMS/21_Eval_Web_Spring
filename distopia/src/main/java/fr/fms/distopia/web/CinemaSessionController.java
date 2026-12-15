@@ -1,15 +1,32 @@
 package fr.fms.distopia.web;
 
+import fr.fms.distopia.entities.CinemaSession;
+import fr.fms.distopia.services.CinemaService;
+import fr.fms.distopia.services.CinemaSessionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.time.LocalTime;
 
 @Controller
 @RequiredArgsConstructor
 public class CinemaSessionController {
+    private final CinemaSessionService cinemaSessionService;
+    private final CinemaService cinemaService;
+    private final MovieService movieService;
+
     @GetMapping("/cinema-session-form")
-    public String cinemaSessionForm(Model model) {
+    public String cinemaSessionForm(Model model, @RequestParam(required = false) Long id) {
+        CinemaSession cinemaSession = id == null?new CinemaSession():cinemaSessionService.findById(id);
+        model.addAttribute("cinemaSession", cinemaSession);
+        model.addAttribute("cinemas", cinemaService.findAll());
+        model.addAttribute("movies", movieService.findAll());
         return "cinema-session-form";
     }
 }
