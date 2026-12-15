@@ -30,10 +30,19 @@
     </div>
 </form>
 <h1>Liste des cinémas</h1>
-<div th:each="cinema : ${cinemas}">
-    <h2 th:text="${cinema.name}"></h2>
-    <p th:text="${cinema.city.name}"></p>
-</div>
+    <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4" th:each="cinema : ${cinemas}">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold" th:text="${cinema.name}"></h4>
+                    <p class="text-muted mb-3" th:text="${cinema.city.name}"></p>
+                    <a class="btn btn-outline-danger w-100" th:href="@{/cinema-session(cinema=${cinema.id})}">
+                        Voir les séances
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 <nav th:if="${cinemas.totalPages > 0}">
     <ul class="pagination">
         <li class="page-item"
