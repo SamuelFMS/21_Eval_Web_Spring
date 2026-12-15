@@ -5,11 +5,14 @@ import fr.fms.distopia.entities.Cinema;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CityService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -33,5 +36,15 @@ public class CinemaController {
         model.addAttribute("cinema", cinema);
         model.addAttribute("cities", cityService.findAll());
         return "cinema-form";
+    }
+
+    @PostMapping("/cinema-save")
+    public String saveCinemaSession(Model model, @ModelAttribute @Valid Cinema cinema, BindingResult bindingResult) {
+        if(bindingResult.hasErrors()) {
+            model.addAttribute("cities", cityService.findAll());
+            return "cinema-form";
+        }
+        cinemaService.saveCinema(cinema);
+        return "redirect:/";
     }
 }
