@@ -18,7 +18,7 @@ public class CinemaSessionService {
 
 
     public Page<CinemaSession> getCinemaSessions(CinemaSessionSearch cinemaSessionSearch) {
-        return cinemaSessionRepository.findCinemaSession(cinemaSessionSearch.getCinema(),  PageRequest.of(cinemaSessionSearch.getPage(), cinemaSessionSearch.getPageSize(), Sort.by("id")));
+        return cinemaSessionRepository.findCinemaSession(cinemaSessionSearch.getCinema(), cinemaSessionSearch.getMovie(), PageRequest.of(cinemaSessionSearch.getPage(), cinemaSessionSearch.getPageSize(), Sort.by("id")));
     }
 
     public CinemaSession findById(Long id) {
