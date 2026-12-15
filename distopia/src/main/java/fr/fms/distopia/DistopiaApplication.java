@@ -1,9 +1,11 @@
 package fr.fms.distopia;
 
 import fr.fms.distopia.dao.CinemaRepository;
+import fr.fms.distopia.dao.CinemaSessionRepository;
 import fr.fms.distopia.dao.CityRepository;
 import fr.fms.distopia.dao.MovieRepository;
 import fr.fms.distopia.entities.Cinema;
+import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.entities.City;
 import fr.fms.distopia.entities.Movie;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +13,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 
 @SpringBootApplication
 @RequiredArgsConstructor
@@ -19,6 +24,7 @@ public class DistopiaApplication implements CommandLineRunner {
 	private final CityRepository cityRepository;
 	private final CinemaRepository cinemaRepository;
 	private final MovieRepository movieRepository;
+	private final CinemaSessionRepository cinemaSessionRepository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(DistopiaApplication.class, args);
@@ -75,5 +81,30 @@ public class DistopiaApplication implements CommandLineRunner {
 		movieRepository.save(forrestGump);
 		movieRepository.save(newSpiderMan);
 		movieRepository.save(interstellar);
+
+		LocalDate today = LocalDate.now();
+
+		cinemaSessionRepository.saveAll(List.of(
+				new CinemaSession(null, today.atTime(10, 0), today.atTime(12, 0), 50, cinemaMonCineAnglet, lesEvades, null),
+				new CinemaSession(null, today.atTime(14, 0), today.atTime(17, 0), 80, cinemaMonCineAnglet, interstellar, null),
+				new CinemaSession(null, today.atTime(18, 0), today.atTime(20, 20), 100, cinemaCGRBayonne, newSpiderMan, null),
+				new CinemaSession(null, today.atTime(21, 0), today.plusDays(1).atTime(0, 0), 120, cinemaCGRBayonne, leParrain, null),
+				new CinemaSession(null, today.atTime(15, 0), today.atTime(17, 30), 60, cinemaMonCineBayonne, forrestGump, null),
+				new CinemaSession(null, today.atTime(19, 0), today.atTime(20, 50), 40, cinemaMonCineBayonne, laListeDeSchindler, null),
+				new CinemaSession(null, today.atTime(14, 0), today.atTime(16, 20), 150, cinemaMonCineParis, newSpiderMan, null),
+				new CinemaSession(null, today.atTime(18, 0), today.atTime(21, 0), 200, cinemaLeRexParis, interstellar, null),
+				new CinemaSession(null, today.atTime(20, 0), today.atTime(23, 0), 100, cinemaLeVoxParis, leParrain, null),
+				new CinemaSession(null, today.atTime(16, 0), today.atTime(18, 0), 75, cinemaLeLuxeParis, lesEvades, null),
+				new CinemaSession(null, today.atTime(17, 0), today.atTime(19, 30), 90, cinemaLePaxParis, forrestGump, null),
+				new CinemaSession(null, today.plusDays(1).atTime(14, 0), today.plusDays(1).atTime(17, 0), 120, cinemaMonCineBordeaux, interstellar, null),
+				new CinemaSession(null, today.plusDays(1).atTime(18, 0), today.plusDays(1).atTime(20, 20), 80, cinemaMonCineBordeaux, newSpiderMan, null),
+				new CinemaSession(null, today.plusDays(1).atTime(15, 0), today.plusDays(1).atTime(17, 0), 50, cinemaMonCineTarnos, lesEvades, null),
+				new CinemaSession(null, today.plusDays(1).atTime(20, 0), today.plusDays(1).atTime(22, 30), 60, cinemaMonCineTarnos, forrestGump, null),
+				new CinemaSession(null, today.plusDays(2).atTime(14, 0), today.plusDays(2).atTime(15, 50), 40, cinemaMonCineDax, laListeDeSchindler, null),
+				new CinemaSession(null, today.plusDays(2).atTime(18, 0), today.plusDays(2).atTime(21, 0), 70, cinemaMonCineDax, leParrain, null),
+				new CinemaSession(null, today.plusDays(2).atTime(16, 0), today.plusDays(2).atTime(18, 20), 100, cinemaCGRBayonne, newSpiderMan, null),
+				new CinemaSession(null, today.plusDays(3).atTime(14, 0), today.plusDays(3).atTime(17, 0), 90, cinemaMonCineAnglet, interstellar, null),
+				new CinemaSession(null, today.plusDays(3).atTime(20, 0), today.plusDays(3).atTime(22, 0), 60, cinemaMonCineBayonne, lesEvades, null)
+		));
 	}
 }
