@@ -9,6 +9,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CinemaService {
@@ -18,5 +20,8 @@ public class CinemaService {
             return cinemaRepository.findByNameContains(cinemaSearch.getKeyword(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
         }
         return cinemaRepository.findByNameContainsAndCity_Name(cinemaSearch.getKeyword(), cinemaSearch.getCity(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
+    }
+    public List<Cinema> findAll(){
+        return cinemaRepository.findAll();
     }
 }
