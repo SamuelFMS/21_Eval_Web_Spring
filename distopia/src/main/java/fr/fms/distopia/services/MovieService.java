@@ -21,4 +21,10 @@ public class MovieService {
     public List<Movie> findAll(){
         return movieRepository.findAll();
     }
+    public void saveMovie(Movie movie) {
+        movieRepository.save(movie);
+    }
+    public Movie findById(Long id){
+        return movieRepository.findById(id).orElse(null);
+    }
 }
