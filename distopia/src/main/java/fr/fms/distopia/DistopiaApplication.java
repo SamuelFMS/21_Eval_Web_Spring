@@ -85,7 +85,14 @@ public class DistopiaApplication implements CommandLineRunner {
 		LocalDate today = LocalDate.now();
 
 		cinemaSessionRepository.saveAll(List.of(
+				new CinemaSession(null, today.atTime(10, 0), today.atTime(13, 0), 50, cinemaMonCineAnglet, lesEvades, null),
+				new CinemaSession(null, today.atTime(10, 0), today.atTime(14, 0), 50, cinemaMonCineAnglet, forrestGump, null),
+				new CinemaSession(null, today.atTime(16, 0), today.atTime(15, 0), 50, cinemaMonCineAnglet,lesEvades, null),
+				new CinemaSession(null, today.atTime(15, 0), today.atTime(18, 0), 80, cinemaMonCineAnglet, interstellar, null),
+				new CinemaSession(null, today.atTime(20, 0), today.atTime(22, 20), 100, cinemaCGRBayonne, newSpiderMan, null),
 				new CinemaSession(null, today.atTime(10, 0), today.atTime(12, 0), 50, cinemaMonCineAnglet, lesEvades, null),
+				new CinemaSession(null, today.atTime(10, 0), today.atTime(12, 0), 50, cinemaMonCineAnglet, forrestGump, null),
+				new CinemaSession(null, today.atTime(10, 0), today.atTime(12, 0), 50, cinemaMonCineAnglet,lesEvades, null),
 				new CinemaSession(null, today.atTime(14, 0), today.atTime(17, 0), 80, cinemaMonCineAnglet, interstellar, null),
 				new CinemaSession(null, today.atTime(18, 0), today.atTime(20, 20), 100, cinemaCGRBayonne, newSpiderMan, null),
 				new CinemaSession(null, today.atTime(21, 0), today.plusDays(1).atTime(0, 0), 120, cinemaCGRBayonne, leParrain, null),
