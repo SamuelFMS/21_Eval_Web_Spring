@@ -47,4 +47,11 @@ public class CinemaController {
         cinemaService.saveCinema(cinema);
         return "redirect:/";
     }
+
+    @PostMapping("delete-cinema")
+    public String deleteCinema(@RequestParam Long cinemaId){
+        Cinema cinema = cinemaService.findById(cinemaId);
+        cinemaService.deleteCinema(cinema);
+        return "redirect:/";
+    }
 }
