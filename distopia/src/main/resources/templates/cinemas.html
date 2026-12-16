@@ -45,7 +45,7 @@
                     <a class="btn btn-outline-primary w-100 mb-3" th:href="@{/cinema-form(id=${cinema.id})}">
                         Modifier
                     </a>
-                    <form method="get" th:action="@{/delete-cinema}" class="row g-3 mb-4">
+                    <form method="post" th:action="@{/delete-cinema}" class="row g-3 mb-4">
                         <input type="hidden" name="cinemaId" th:value="${cinema.id}">
                         <button class="btn btn-danger w-100 mb-3" type="submit">Supprimer</button>
                     </form>
