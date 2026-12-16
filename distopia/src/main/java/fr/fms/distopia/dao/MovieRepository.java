@@ -6,5 +6,5 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MovieRepository extends JpaRepository<Movie, Long> {
-    Page<Movie> findByTitleContains(String title, Pageable pageable);
+    Page<Movie> findByTitleContainsAndDeletedFalse(String title, Pageable pageable);
 }
