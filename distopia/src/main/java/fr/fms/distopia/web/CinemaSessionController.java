@@ -7,6 +7,7 @@ import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
 import fr.fms.distopia.services.MovieService;
 import fr.fms.distopia.services.ReservateService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -58,9 +59,9 @@ public class CinemaSessionController {
     }
 
     @PostMapping("/cinema-session-reservation")
-    public String reservateCinemaSession(RedirectAttributes redirectAttributes, @ModelAttribute CinemaSessionSearch cinemaSessionSearch, @RequestParam Long cinemaSessionId) {
+    public String reservateCinemaSession(RedirectAttributes redirectAttributes, @ModelAttribute CinemaSessionSearch cinemaSessionSearch, @RequestParam Long cinemaSessionId, HttpSession session) {
         CinemaSession cinemaSession = cinemaSessionService.findById(cinemaSessionId);
-        reservateService.reservate(cinemaSession);
+        reservateService.reservate(cinemaSession, session);
         redirectAttributes.addFlashAttribute("cinemaSessionSearch", cinemaSessionSearch);
         return "redirect:/cinema-session";
     }
