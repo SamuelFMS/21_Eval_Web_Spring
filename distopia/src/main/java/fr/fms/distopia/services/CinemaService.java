@@ -19,7 +19,7 @@ public class CinemaService {
         return cinemaRepository.findCinemas(cinemaSearch.getKeyword(), cinemaSearch.getCity(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
     }
     public List<Cinema> findAll(){
-        return cinemaRepository.findAll();
+        return cinemaRepository.findByDeleted(false);
     }
     public Cinema findById(long id){
         return cinemaRepository.findById(id).orElse(null);
