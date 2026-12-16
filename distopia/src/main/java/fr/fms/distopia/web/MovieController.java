@@ -35,7 +35,7 @@ public class MovieController {
     }
 
     @PostMapping("movie-save")
-    public String movieSave(Model model, @ModelAttribute@Valid Movie movie, BindingResult bindingResult) {
+    public String movieSave(Model model, @ModelAttribute @Valid Movie movie, BindingResult bindingResult) {
         if(bindingResult.hasErrors()) {
             return "movie-form";
         }
