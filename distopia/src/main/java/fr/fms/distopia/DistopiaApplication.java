@@ -4,10 +4,13 @@ import fr.fms.distopia.dao.CinemaRepository;
 import fr.fms.distopia.dao.CinemaSessionRepository;
 import fr.fms.distopia.dao.CityRepository;
 import fr.fms.distopia.dao.MovieRepository;
+import fr.fms.distopia.dao.RoleRepository;
 import fr.fms.distopia.entities.Cinema;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.entities.City;
 import fr.fms.distopia.entities.Movie;
+import fr.fms.distopia.entities.Role;
+import fr.fms.distopia.services.ClientService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -25,6 +28,8 @@ public class DistopiaApplication implements CommandLineRunner {
 	private final CinemaRepository cinemaRepository;
 	private final MovieRepository movieRepository;
 	private final CinemaSessionRepository cinemaSessionRepository;
+	private final RoleRepository roleRepository;
+	private final ClientService clientService;
 
 	public static void main(String[] args) {
 		SpringApplication.run(DistopiaApplication.class, args);
@@ -113,5 +118,10 @@ public class DistopiaApplication implements CommandLineRunner {
 				new CinemaSession(null, today.plusDays(3).atTime(14, 0), today.plusDays(3).atTime(17, 0), 90, cinemaMonCineAnglet, interstellar, null, false),
 				new CinemaSession(null, today.plusDays(3).atTime(20, 0), today.plusDays(3).atTime(22, 0), 60, cinemaMonCineBayonne, lesEvades, null, false)
 		));
+
+		Role roleAdmin = new Role(null,"ROLE_ADMIN", null);
+		roleRepository.save(roleAdmin);
+		clientService.tryCreateUser("admin", "admin", roleAdmin);
+
 	}
 }
