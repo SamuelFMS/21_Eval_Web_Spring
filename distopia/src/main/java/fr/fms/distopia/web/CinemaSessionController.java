@@ -5,6 +5,7 @@ import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
 import fr.fms.distopia.services.MovieService;
+import fr.fms.distopia.services.ReservateService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 @Controller
@@ -22,6 +24,7 @@ public class CinemaSessionController {
     private final CinemaSessionService cinemaSessionService;
     private final CinemaService cinemaService;
     private final MovieService movieService;
+    private final ReservateService reservateService;
 
     @GetMapping("/cinema-session-form")
     public String cinemaSessionForm(Model model, @RequestParam(required = false) Long id) {
@@ -49,5 +52,13 @@ public class CinemaSessionController {
         model.addAttribute("cinemaSessions", cinemaSessionService.getCinemaSessions(cinemaSessionSearch));
         model.addAttribute("cinemaSessionsSearch", cinemaSessionSearch);
         return  "cinema-session";
+    }
+
+    @PostMapping("/cinema-session-reservation")
+    public String reservateCinemaSession(RedirectAttributes redirectAttributes, @ModelAttribute CinemaSessionSearch cinemaSessionSearch, @RequestParam Long cinemaSessionId) {
+        CinemaSession cinemaSession = cinemaSessionService.findById(cinemaSessionId);
+        reservateService.reservate(cinemaSession);
+        redirectAttributes.addFlashAttribute("cinemaSessionSearch", cinemaSessionSearch);
+        return "redirect:/cinema-session";
     }
 }
