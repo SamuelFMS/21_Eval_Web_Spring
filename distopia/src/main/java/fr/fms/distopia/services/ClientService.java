@@ -23,13 +23,18 @@ public class ClientService {
         if(clientToVerify == null) {
             return false;
         }
-        session.setAttribute("clientUsername", clientToVerify.getUser());
-        if(clientToVerify.getRole() == null) {
-            session.setAttribute("clientRole", null);
-        } else {
-            session.setAttribute("clientRole", clientToVerify.getRole().getRole());
+        if(encoder.matches(password, clientToVerify.getHashedpassword())) {
+            session.setAttribute("clientUsername", clientToVerify.getUser());
+            if(clientToVerify.getRole() == null) {
+                session.setAttribute("clientRole", null);
+            } else {
+                session.setAttribute("clientRole", clientToVerify.getRole().getRole());
+            }
+            return true;
         }
-        return encoder.matches(password, clientToVerify.getHashedpassword());
+        else {
+            return false;
+        }
     }
 
     public Client tryCreateUser(String username, String password, Role role) {
