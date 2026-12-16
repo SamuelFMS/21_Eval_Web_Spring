@@ -37,6 +37,10 @@ public class ClientService {
         }
     }
 
+    public Client findByUser(String username) {
+        return clientRepository.findByUser(username);
+    }
+
     public Client tryCreateUser(String username, String password, Role role) {
         if(clientRepository.existsByUser(username)) {
             return null;
