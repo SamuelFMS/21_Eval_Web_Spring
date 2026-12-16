@@ -23,6 +23,7 @@
                     <th>Début</th>
                     <th>Fin</th>
                     <th>Places maximum</th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -34,6 +35,16 @@
                     <td th:text="${#temporals.format(cs.startTime, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${#temporals.format(cs.endTime, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${cs.maxSeats}"></td>
+                    <td><form th:action="@{/cinema-session-reservation}" method="post">
+                        <input type="hidden" name="cinemaSessionId" th:value="${cs.id}">
+                        <input type="hidden" name="page" th:value="${cinemaSessionSearch.page}">
+                        <input type="hidden" name="pageSize" th:value="${cinemaSessionSearch.pageSize}">
+                        <input type="hidden" name="cinema" th:value="${cinemaSessionSearch.cinema?.id}">
+                        <input type="hidden" name="movie" th:value="${cinemaSessionSearch.movie?.id}">
+                        <button type="submit" class="btn btn-primary">
+                            Reserver
+                        </button>
+                    </form></td>
                 </tr>
                 <tr th:if="${cinemaSessions.isEmpty()}">
                     <td colspan="6" class="text-center text-muted">Aucune séance disponible</td>
