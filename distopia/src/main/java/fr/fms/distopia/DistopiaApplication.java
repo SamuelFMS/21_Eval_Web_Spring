@@ -45,17 +45,17 @@ public class DistopiaApplication implements CommandLineRunner {
 		cityRepository.save(Tarnos);
 		cityRepository.save(Dax);
 
-		Cinema cinemaMonCineAnglet = new Cinema(null, "MonCiné",Anglet, null);
-		Cinema cinemaMonCineBayonne = new Cinema(null, "MonCiné",Bayonne, null);
-		Cinema cinemaCGRBayonne = new Cinema(null, "CGR",Bayonne, null);
-		Cinema cinemaMonCineParis= new Cinema(null, "MonCiné",Paris, null);
-		Cinema cinemaMonCineBordeaux= new Cinema(null, "MonCiné",Bordeaux, null);
-		Cinema cinemaMonCineTarnos= new Cinema(null, "MonCiné",Tarnos, null);
-		Cinema cinemaMonCineDax= new Cinema(null, "MonCiné",Dax, null);
-		Cinema cinemaLeVoxParis= new Cinema(null, "Le Vox",Paris, null);
-		Cinema cinemaLeRexParis= new Cinema(null, "Le Rex",Paris, null);
-		Cinema cinemaLeLuxeParis= new Cinema(null, "Le Luxe",Paris, null);
-		Cinema cinemaLePaxParis= new Cinema(null, "Le Pax",Paris, null);
+		Cinema cinemaMonCineAnglet = new Cinema(null, "MonCiné",Anglet, null, false);
+		Cinema cinemaMonCineBayonne = new Cinema(null, "MonCiné",Bayonne, null, false);
+		Cinema cinemaCGRBayonne = new Cinema(null, "CGR",Bayonne, null, false);
+		Cinema cinemaMonCineParis= new Cinema(null, "MonCiné",Paris, null, false);
+		Cinema cinemaMonCineBordeaux= new Cinema(null, "MonCiné",Bordeaux, null, false);
+		Cinema cinemaMonCineTarnos= new Cinema(null, "MonCiné",Tarnos, null, false);
+		Cinema cinemaMonCineDax= new Cinema(null, "MonCiné",Dax, null, false);
+		Cinema cinemaLeVoxParis= new Cinema(null, "Le Vox",Paris, null,false);
+		Cinema cinemaLeRexParis= new Cinema(null, "Le Rex",Paris, null,false);
+		Cinema cinemaLeLuxeParis= new Cinema(null, "Le Luxe",Paris, null,false);
+		Cinema cinemaLePaxParis= new Cinema(null, "Le Pax",Paris, null, false);
 
 		cinemaRepository.save(cinemaMonCineAnglet);
 		cinemaRepository.save(cinemaMonCineBayonne);
