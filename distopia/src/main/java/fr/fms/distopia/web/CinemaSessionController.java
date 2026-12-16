@@ -52,6 +52,8 @@ public class CinemaSessionController {
                                 @ModelAttribute CinemaSessionSearch cinemaSessionSearch) {
         model.addAttribute("cinemaSessions", cinemaSessionService.getCinemaSessions(cinemaSessionSearch));
         model.addAttribute("cinemaSessionsSearch", cinemaSessionSearch);
+        model.addAttribute("cinemas", cinemaService.findAll());
+        model.addAttribute("movies", movieService.findAll());
         return  "cinema-session";
     }
 

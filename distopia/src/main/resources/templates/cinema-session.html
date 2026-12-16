@@ -7,6 +7,33 @@
 </head>
 <body>
 <main layout:fragment="content">
+    <form method="get" th:action="@{/cinema-session}" class="row g-3 mb-4">
+        <div class="col-md-5">
+            <select name="cinema" class="form-select">
+                <option value="">Toutes les cinéma</option>
+                <option th:each="cinema : ${cinemas}"
+                        th:value="${cinema.id}"
+                        th:text="${cinema.name + ' (' + cinema.city.name} + ')'"
+                        th:selected="${cinemaSessionSearch.cinema?.id == cinema.id}">
+                </option>
+            </select>
+        </div>
+        <div class="col-md-5">
+            <select name="movie" class="form-select">
+                <option value="">Toutes les films</option>
+                <option th:each="movie : ${movies}"
+                        th:value="${movie.id}"
+                        th:text="${movie.title}"
+                        th:selected="${cinemaSessionSearch.movie?.id == movie.id}">
+                </option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-danger w-100">
+                Rechercher
+            </button>
+        </div>
+    </form>
     <div class="container mt-4">
         <a th:href="@{/cinema-session-form}" class="btn btn-primary">
             Créer une séance
