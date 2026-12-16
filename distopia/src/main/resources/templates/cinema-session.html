@@ -25,6 +25,7 @@
                     <th>Places maximum</th>
                     <th></th>
                     <th></th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -48,6 +49,12 @@
                     </form></td>
                     <td>
                         <a class="btn btn-outline-primary" th:href="@{/cinema-session-form(id=${cs.id})}">Modifier</a>
+                    </td>
+                    <td>
+                        <form method="post" th:action="@{/delete-cinema-session}">
+                            <input type="hidden" name="cinemaSessionId" th:value="${cs.id}">
+                            <button class="btn btn-danger" type="submit">Supprimer</button>
+                        </form>
                     </td>
                 </tr>
                 <tr th:if="${cinemaSessions.isEmpty()}">
