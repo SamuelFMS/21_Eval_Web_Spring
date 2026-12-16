@@ -42,4 +42,11 @@ public class MovieController {
         movieService.saveMovie(movie);
         return "redirect:/movies";
     }
+
+    @PostMapping("delete-movie")
+    public String deleteCinema(@RequestParam Long movieId){
+        Movie movie = movieService.findById(movieId);
+        movieService.deleteMovie(movie);
+        return "redirect:/movies";
+    }
 }
