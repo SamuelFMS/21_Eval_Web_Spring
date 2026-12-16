@@ -1,6 +1,7 @@
 package fr.fms.distopia.web;
 
 import fr.fms.distopia.dto.CinemaSessionSearch;
+import fr.fms.distopia.entities.Cinema;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
@@ -59,6 +60,13 @@ public class CinemaSessionController {
         CinemaSession cinemaSession = cinemaSessionService.findById(cinemaSessionId);
         reservateService.reservate(cinemaSession);
         redirectAttributes.addFlashAttribute("cinemaSessionSearch", cinemaSessionSearch);
+        return "redirect:/cinema-session";
+    }
+
+    @PostMapping("delete-cinema-session")
+    public String deleteCinema(@RequestParam Long cinemaSessionId){
+        CinemaSession cinemaSession = cinemaSessionService.findById(cinemaSessionId);
+        cinemaSessionService.deleteCinemaSession(cinemaSession);
         return "redirect:/cinema-session";
     }
 }
