@@ -19,4 +19,6 @@ public class Reserved {
     private Long id;
     @ManyToOne
     private CinemaSession cinemaSession;
+    @ManyToOne
+    private Client client;
 }
