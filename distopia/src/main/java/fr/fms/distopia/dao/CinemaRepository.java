@@ -25,4 +25,6 @@ public interface CinemaRepository extends JpaRepository<Cinema, Long> {
     Page<Cinema> findByNameContainsAndCity_Name(String name, String city, Pageable pageable);
 
     Page<Cinema> findByNameContains(String name, Pageable pageable);
+
+    List<Cinema> findByDeleted(boolean deleted);
 }
