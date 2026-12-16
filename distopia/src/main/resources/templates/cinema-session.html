@@ -24,6 +24,7 @@
                     <th>Fin</th>
                     <th>Places maximum</th>
                     <th></th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -45,6 +46,9 @@
                             Reserver
                         </button>
                     </form></td>
+                    <td>
+                        <a class="btn btn-outline-primary" th:href="@{/cinema-session-form(id=${cs.id})}">Modifier</a>
+                    </td>
                 </tr>
                 <tr th:if="${cinemaSessions.isEmpty()}">
                     <td colspan="7" class="text-center text-muted">Aucune séance disponible</td>
