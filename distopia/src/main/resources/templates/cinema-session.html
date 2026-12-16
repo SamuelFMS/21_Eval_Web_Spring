@@ -35,7 +35,7 @@
         </div>
     </form>
     <div class="container mt-4">
-        <a th:href="@{/cinema-session-form}" class="btn btn-primary">
+        <a th:href="@{/cinema-session-form}" class="btn btn-primary" th:if="${session.clientRole == 'ROLE_ADMIN'}">
             Créer une séance
         </a>
         <h2 class="mb-4">Liste des séances</h2>
@@ -51,8 +51,8 @@
                     <th>Fin</th>
                     <th>Places maximum</th>
                     <th></th>
-                    <th></th>
-                    <th></th>
+                    <th th:if="${session.clientRole == 'ROLE_ADMIN'}"></th>
+                    <th th:if="${session.clientRole == 'ROLE_ADMIN'}"></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -74,10 +74,10 @@
                             Reserver
                         </button>
                     </form></td>
-                    <td>
+                    <td th:if="${session.clientRole == 'ROLE_ADMIN'}">
                         <a class="btn btn-outline-primary" th:href="@{/cinema-session-form(id=${cs.id})}">Modifier</a>
                     </td>
-                    <td>
+                    <td th:if="${session.clientRole == 'ROLE_ADMIN'}">
                         <form method="post" th:action="@{/delete-cinema-session}">
                             <input type="hidden" name="cinemaSessionId" th:value="${cs.id}">
                             <button class="btn btn-danger" type="submit">Supprimer</button>
