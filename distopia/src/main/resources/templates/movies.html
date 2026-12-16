@@ -7,7 +7,7 @@
 </head>
 <body>
 <main layout:fragment="content">
-    <a th:href="@{/movie-form}" class="btn btn-primary mb-4">
+    <a th:href="@{/movie-form}" class="btn btn-primary mb-4" th:if="${session.clientRole == 'ROLE_ADMIN'}">
         Ajouter un film
     </a>
     <form method="get" th:action="@{/movies}" class="row g-3 mb-4">
@@ -32,10 +32,10 @@
                     <a class="btn btn-outline-danger w-100 mt-auto mb-3" th:href="@{/cinema-session(movie=${movie.id})}">
                         Voir les séances
                     </a>
-                    <a class="btn btn-outline-primary w-100 mb-3" th:href="@{/movie-form(id=${movie.id})}">
+                    <a class="btn btn-outline-primary w-100 mb-3" th:href="@{/movie-form(id=${movie.id})}" th:if="${session.clientRole == 'ROLE_ADMIN'}">
                         Modifier
                     </a>
-                    <form method="post" th:action="@{/delete-movie}" class="row g-3 mb-4">
+                    <form method="post" th:action="@{/delete-movie}" class="row g-3 mb-4" th:if="${session.clientRole == 'ROLE_ADMIN'}">
                         <input type="hidden" name="movieId" th:value="${movie.id}">
                         <button class="btn btn-danger w-100 mb-3" type="submit">Supprimer</button>
                     </form>
