@@ -34,4 +34,9 @@ public class CinemaSessionService {
         }
         cinemaSessionRepository.save(cinemaSession);
     }
+
+    public void deleteCinemaSession(CinemaSession cinemaSession) {
+        cinemaSession.setDeleted(true);
+        cinemaSessionRepository.save(cinemaSession);
+    }
 }
