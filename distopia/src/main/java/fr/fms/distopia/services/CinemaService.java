@@ -28,4 +28,9 @@ public class CinemaService {
     public void saveCinema(Cinema cinema) {
         cinemaRepository.save(cinema);
     }
+
+    public void deleteCinema(Cinema cinema) {
+        cinema.setDeleted(true);
+        cinemaRepository.save(cinema);
+    }
 }
