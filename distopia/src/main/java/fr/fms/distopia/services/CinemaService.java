@@ -16,10 +16,7 @@ import java.util.List;
 public class CinemaService {
     private final CinemaRepository cinemaRepository;
     public Page<Cinema> getCinemas(CinemaSearch cinemaSearch) {
-        if(cinemaSearch.getCity().isBlank()) {
-            return cinemaRepository.findByNameContains(cinemaSearch.getKeyword(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
-        }
-        return cinemaRepository.findByNameContainsAndCity_Name(cinemaSearch.getKeyword(), cinemaSearch.getCity(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
+        return cinemaRepository.findCinemas(cinemaSearch.getKeyword(), cinemaSearch.getCity(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
     }
     public List<Cinema> findAll(){
         return cinemaRepository.findAll();
