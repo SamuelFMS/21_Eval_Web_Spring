@@ -20,9 +20,9 @@
         <select name="city" class="form-select">
             <option value="">Toutes les villes</option>
             <option th:each="city : ${cities}"
-                    th:value="${city.name}"
+                    th:value="${city.id}"
                     th:text="${city.name}"
-                    th:selected="${cinemaSearch.city == city.name}">
+                    th:selected="${cinemaSearch.city?.id == city.id}">
             </option>
         </select>
     </div>
