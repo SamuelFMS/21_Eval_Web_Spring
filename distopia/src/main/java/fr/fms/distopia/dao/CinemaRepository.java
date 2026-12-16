@@ -19,7 +19,7 @@ public interface CinemaRepository extends JpaRepository<Cinema, Long> {
     private String keyword = "";
     private String city = "";
      */
-    @Query("SELECT c FROM Cinema c WHERE (c.name LIKE %:cinemaName%) AND (:city IS NULL OR c.city = :city)")
+    @Query("SELECT c FROM Cinema c WHERE (c.name LIKE %:cinemaName%) AND (:city IS NULL OR c.city = :city) AND (c.deleted=false)")
     Page<Cinema> findCinemas(@Param("cinemaName") String cinemaName, @Param("city") City city, Pageable pageable);
 
     Page<Cinema> findByNameContainsAndCity_Name(String name, String city, Pageable pageable);
