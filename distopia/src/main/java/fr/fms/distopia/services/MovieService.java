@@ -2,6 +2,7 @@ package fr.fms.distopia.services;
 
 import fr.fms.distopia.dao.MovieRepository;
 import fr.fms.distopia.dto.MovieSearch;
+import fr.fms.distopia.entities.Cinema;
 import fr.fms.distopia.entities.Movie;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -16,7 +17,7 @@ import java.util.List;
 public class MovieService {
     private final MovieRepository movieRepository;
     public Page<Movie> getMovies(MovieSearch movieSearch) {
-        return movieRepository.findByTitleContains(movieSearch.getKeyword() ,PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
+        return movieRepository.findByTitleContainsAndDeletedFalse(movieSearch.getKeyword() ,PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
     }
     public List<Movie> findAll(){
         return movieRepository.findAll();
@@ -26,5 +27,10 @@ public class MovieService {
     }
     public Movie findById(Long id){
         return movieRepository.findById(id).orElse(null);
+    }
+
+    public void deleteMovie(Movie movie) {
+        movie.setDeleted(true);
+        movieRepository.save(movie);
     }
 }
