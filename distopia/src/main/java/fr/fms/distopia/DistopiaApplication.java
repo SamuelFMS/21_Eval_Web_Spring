@@ -69,12 +69,12 @@ public class DistopiaApplication implements CommandLineRunner {
 		cinemaRepository.save(cinemaLeLuxeParis);
 		cinemaRepository.save(cinemaLePaxParis);
 
-		Movie lesEvades = new Movie(null,"Les Évadés", LocalTime.of(2, 0), null);
-		Movie leParrain =  new Movie(null,"Le Parrain", LocalTime.of(3, 0), null);
-		Movie laListeDeSchindler = new Movie(null,"La Liste de Schindler", LocalTime.of(1, 50), null);
-		Movie forrestGump =  new Movie(null,"Forrest Gump", LocalTime.of(2, 30), null);
-		Movie newSpiderMan = new Movie(null,"New Spider Man", LocalTime.of(2, 20), null);
-		Movie interstellar =  new Movie(null,"Interstellar", LocalTime.of(3, 0), null);
+		Movie lesEvades = new Movie(null,"Les Évadés", LocalTime.of(2, 0), null, false);
+		Movie leParrain =  new Movie(null,"Le Parrain", LocalTime.of(3, 0), null, false);
+		Movie laListeDeSchindler = new Movie(null,"La Liste de Schindler", LocalTime.of(1, 50), null, false);
+		Movie forrestGump =  new Movie(null,"Forrest Gump", LocalTime.of(2, 30), null, false);
+		Movie newSpiderMan = new Movie(null,"New Spider Man", LocalTime.of(2, 20), null, false);
+		Movie interstellar =  new Movie(null,"Interstellar", LocalTime.of(3, 0), null, false);
 		movieRepository.save(lesEvades);
 		movieRepository.save(leParrain);
 		movieRepository.save(laListeDeSchindler);
