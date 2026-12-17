@@ -42,6 +42,9 @@
                     <a class="btn btn-outline-danger w-100 mb-3" th:href="@{/cinema-session(cinema=${cinema.id})}">
                         Voir les séances
                     </a>
+                    <a class="btn btn-outline-success w-100 mb-3" th:href="@{/movies(cinema=${cinema.id})}">
+                        Voir les Films
+                    </a>
                     <a class="btn btn-outline-primary w-100 mb-3" th:href="@{/cinema-form(id=${cinema.id})}" th:if="${session.clientRole == 'ROLE_ADMIN'}">
                         Modifier
                     </a>
