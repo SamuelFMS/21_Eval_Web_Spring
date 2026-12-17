@@ -17,7 +17,7 @@ import java.util.List;
 public class MovieService {
     private final MovieRepository movieRepository;
     public Page<Movie> getMovies(MovieSearch movieSearch) {
-        return movieRepository.findByTitleContainsAndDeletedFalse(movieSearch.getKeyword() ,PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
+        return movieRepository.findMovie(movieSearch.getCinema(), movieSearch.getKeyword(), PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
     }
     public List<Movie> findAll(){
         return movieRepository.findAll();
