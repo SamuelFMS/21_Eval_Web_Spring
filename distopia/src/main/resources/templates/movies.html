@@ -29,7 +29,8 @@
                 <div class="card-body d-flex flex-column">
                     <h4 class="card-title fw-bold" th:text="${movie.title}"></h4>
                     <p class="text-muted" th:text="|Durée : ${#temporals.format(movie.duration, 'HH:mm')}|"></p>
-                    <a class="btn btn-outline-danger w-100 mt-auto mb-3" th:href="@{/cinema-session(movie=${movie.id})}">
+                    <a class="btn btn-outline-danger w-100 mt-auto mb-3"
+                       th:href="@{/cinema-session(movie=${movie.id}, cinema=${movieSearch.cinema?.id})}">
                         Voir les séances
                     </a>
                     <a class="btn btn-outline-primary w-100 mb-3" th:href="@{/movie-form(id=${movie.id})}" th:if="${session.clientRole == 'ROLE_ADMIN'}">
