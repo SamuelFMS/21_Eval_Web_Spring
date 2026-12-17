@@ -1,8 +1,12 @@
 package fr.fms.distopia.services;
 
 import fr.fms.distopia.dao.CityRepository;
+import fr.fms.distopia.dto.CitySearch;
 import fr.fms.distopia.entities.City;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,5 +19,9 @@ public class CityService {
 
     public List<City> findAll() {
         return cityRepository.findAll();
+    }
+
+    public Page<City> findAll(CitySearch citySearch) {
+        return cityRepository.findAll(PageRequest.of(citySearch.getPage(), citySearch.getPageSize(), Sort.by("id")));
     }
 }
