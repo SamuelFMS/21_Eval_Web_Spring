@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Nos villes</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <a th:href="@{/city-form}" class="btn btn-primary mb-4"
+       th:if="${session.clientRole == 'ROLE_ADMIN'}">
+        Créer une ville
+    </a>
+    <div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
+    <form method="get" th:action="@{/cities}" class="row g-3 mb-4">
+        <div class="col-md-10">
+            <input type="text" name="keyword" class="form-control"
+                   placeholder="Rechercher une ville..."
+                   th:value="${citySearch.keyword}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-danger w-100">
+                Rechercher
+            </button>
+        </div>
+    </form>
+    <h1>Liste des villes</h1>
+    <div class="alert alert-info" th:if="${cities.isEmpty()}">
+        Aucune ville trouvée.
+    </div>
+    <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4" th:each="city : ${cities}">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold" th:text="${city.name}"></h4>
+                    <a class="btn btn-outline-danger w-100 mb-3"
+                       th:href="@{/(city=${city.id})}">
+                        Voir les cinémas
+                    </a>
+                    <a class="btn btn-outline-primary w-100 mb-3"
+                       th:href="@{/city-form(id=${city.id})}"
+                       th:if="${session.clientRole == 'ROLE_ADMIN'}">
+                        Modifier
+                    </a>
+                    <form method="post" th:action="@{/delete-city}"
+                          th:if="${session.clientRole == 'ROLE_ADMIN'}">
+                        <input type="hidden" name="cityId" th:value="${city.id}">
+                        <button class="btn btn-danger w-100" type="submit">
+                            Supprimer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="mt-4" th:if="${cities.totalPages > 0}">
+        <ul class="pagination">
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, cities.totalPages - 1)}"
+                th:classappend="${i == cities.number ? 'active' : ''}">
+                <a class="page-link"
+                   th:href="@{/cities(page=${i}, keyword=${citySearch.keyword})}"
+                   th:text="${i + 1}">
+                </a>
+            </li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>
