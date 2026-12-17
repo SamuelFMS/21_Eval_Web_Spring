@@ -20,7 +20,7 @@ public class MovieService {
         return movieRepository.findMovie(movieSearch.getCinema(), movieSearch.getKeyword(), PageRequest.of(movieSearch.getPage(), movieSearch.getPageSize(), Sort.by("id")));
     }
     public List<Movie> findAll(){
-        return movieRepository.findAll();
+        return movieRepository.findByDeleted(false);
     }
     public void saveMovie(Movie movie) {
         movieRepository.save(movie);
