@@ -9,6 +9,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+
 public interface MovieRepository extends JpaRepository<Movie, Long> {
     Page<Movie> findByTitleContainsAndDeletedFalse(String title, Pageable pageable);
     @Query("""
@@ -20,4 +22,6 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
     AND m.deleted = false
     """)
     Page<Movie> findMovie(@Param("cinema") Cinema cinema, @Param("title") String title, Pageable pageable);
+
+    List<Movie> findByDeleted(boolean deleted);
 }
