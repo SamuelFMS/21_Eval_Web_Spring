@@ -22,6 +22,6 @@ public class CityService {
     }
 
     public Page<City> findAll(CitySearch citySearch) {
-        return cityRepository.findAll(PageRequest.of(citySearch.getPage(), citySearch.getPageSize(), Sort.by("id")));
+        return cityRepository.findByNameContains(citySearch.getKeyword(), PageRequest.of(citySearch.getPage(), citySearch.getPageSize(), Sort.by("id")));
     }
 }
