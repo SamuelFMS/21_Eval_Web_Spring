@@ -26,9 +26,9 @@ public class CinemaSessionService {
     }
 
     public void saveCinemaSession(CinemaSession cinemaSession) {
-        if(cinemaSession.getEndTime() == null) {
+        if (cinemaSession.getEndTime() == null) {
             LocalTime duration = cinemaSession.getMovie().getDuration();
-            if(duration != null && cinemaSession.getStartTime() != null) {
+            if (duration != null && cinemaSession.getStartTime() != null) {
                 cinemaSession.setEndTime(cinemaSession.getStartTime().plusHours(duration.getHour()).plusMinutes(duration.getMinute()).plusSeconds(duration.getSecond()));
             }
         }

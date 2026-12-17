@@ -1,7 +1,6 @@
 package fr.fms.distopia.web;
 
 import fr.fms.distopia.dto.ClientFormDto;
-import fr.fms.distopia.entities.Client;
 import fr.fms.distopia.services.ClientService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -29,10 +28,10 @@ public class AuthController {
     public String trylogin(@ModelAttribute("client") @Valid ClientFormDto client,
                            BindingResult bindingResult,
                            HttpSession httpSession) {
-        if(bindingResult.hasErrors()){
+        if (bindingResult.hasErrors()) {
             return "login";
         }
-        if(!clientService.verifyLogin(client.getUser(), client.getPassword(), httpSession)) {
+        if (!clientService.verifyLogin(client.getUser(), client.getPassword(), httpSession)) {
             bindingResult.addError(new ObjectError("userDto", "Le mot de passe ou le login est incorrecte"));
             return "login";
         }
@@ -44,9 +43,10 @@ public class AuthController {
         model.addAttribute("client", new ClientFormDto());
         return "register";
     }
+
     @PostMapping("/register")
     public String createAccount(@ModelAttribute("client") @Valid ClientFormDto client, BindingResult bindingResult) {
-        if(bindingResult.hasErrors()){
+        if (bindingResult.hasErrors()) {
             return "register";
         }
         clientService.tryCreateUser(client.getUser(), client.getPassword());

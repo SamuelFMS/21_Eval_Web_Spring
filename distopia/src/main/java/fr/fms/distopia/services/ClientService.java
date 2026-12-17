@@ -20,19 +20,18 @@ public class ClientService {
 
     public boolean verifyLogin(String username, String password, HttpSession session) {
         Client clientToVerify = clientRepository.findByUser(username);
-        if(clientToVerify == null) {
+        if (clientToVerify == null) {
             return false;
         }
-        if(encoder.matches(password, clientToVerify.getHashedpassword())) {
+        if (encoder.matches(password, clientToVerify.getHashedpassword())) {
             session.setAttribute("clientUsername", clientToVerify.getUser());
-            if(clientToVerify.getRole() == null) {
+            if (clientToVerify.getRole() == null) {
                 session.setAttribute("clientRole", null);
             } else {
                 session.setAttribute("clientRole", clientToVerify.getRole().getRole());
             }
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }
@@ -42,14 +41,15 @@ public class ClientService {
     }
 
     public Client tryCreateUser(String username, String password, Role role) {
-        if(clientRepository.existsByUser(username)) {
+        if (clientRepository.existsByUser(username)) {
             return null;
         }
         String hashedPassword = encodePassword(password);
-        Client newClient= new Client(null, username, hashedPassword, role);
+        Client newClient = new Client(null, username, hashedPassword, role);
         clientRepository.save(newClient);
         return newClient;
     }
+
     public Client tryCreateUser(String username, String password) {
         return tryCreateUser(username, password, null);
     }

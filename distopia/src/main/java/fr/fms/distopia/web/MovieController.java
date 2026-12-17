@@ -1,8 +1,6 @@
 package fr.fms.distopia.web;
 
 import fr.fms.distopia.dto.MovieSearch;
-import fr.fms.distopia.entities.Cinema;
-import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.entities.Movie;
 import fr.fms.distopia.services.MovieService;
 import jakarta.servlet.http.HttpSession;
@@ -22,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class MovieController {
     private final MovieService movieService;
+
     @GetMapping("/movies")
     public String movies(Model model,
                          @ModelAttribute MovieSearch movieSearch) {
@@ -33,7 +32,7 @@ public class MovieController {
     public String movieForm(Model model,
                             @RequestParam(required = false) Long id,
                             HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             Movie movie = id == null ? new Movie() : movieService.findById(id);
             model.addAttribute("movie", movie);
             return "movie-form";
@@ -45,7 +44,7 @@ public class MovieController {
     @PostMapping("movie-save")
     public String movieSave(Model model, @ModelAttribute @Valid Movie movie, BindingResult bindingResult,
                             HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             if (bindingResult.hasErrors()) {
                 return "movie-form";
             }
@@ -57,8 +56,8 @@ public class MovieController {
     }
 
     @PostMapping("delete-movie")
-    public String deleteCinema(@RequestParam Long movieId, HttpSession session){
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+    public String deleteCinema(@RequestParam Long movieId, HttpSession session) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             Movie movie = movieService.findById(movieId);
             movieService.deleteMovie(movie);
             return "redirect:/movies";

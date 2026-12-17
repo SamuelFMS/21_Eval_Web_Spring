@@ -2,7 +2,6 @@ package fr.fms.distopia.web;
 
 import fr.fms.distopia.dto.CinemaSearch;
 import fr.fms.distopia.entities.Cinema;
-import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CityService;
 import jakarta.servlet.http.HttpSession;
@@ -35,7 +34,7 @@ public class CinemaController {
 
     @GetMapping("/cinema-form")
     public String cinemaForm(Model model, @RequestParam(required = false) Long id, HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             Cinema cinema = id == null ? new Cinema() : cinemaService.findById(id);
             model.addAttribute("cinema", cinema);
             model.addAttribute("cities", cityService.findAll());
@@ -48,8 +47,8 @@ public class CinemaController {
 
     @PostMapping("/cinema-save")
     public String saveCinemaSession(Model model, @ModelAttribute @Valid Cinema cinema, BindingResult bindingResult, HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
-            if(bindingResult.hasErrors()) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+            if (bindingResult.hasErrors()) {
                 model.addAttribute("cities", cityService.findAll());
                 return "cinema-form";
             }
@@ -62,7 +61,7 @@ public class CinemaController {
 
     @PostMapping("delete-cinema")
     public String deleteCinema(@RequestParam Long cinemaId, HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             Cinema cinema = cinemaService.findById(cinemaId);
             cinemaService.deleteCinema(cinema);
             return "redirect:/";

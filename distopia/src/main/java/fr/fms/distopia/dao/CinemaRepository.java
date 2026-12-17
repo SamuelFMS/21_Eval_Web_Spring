@@ -1,9 +1,7 @@
 package fr.fms.distopia.dao;
 
 import fr.fms.distopia.entities.Cinema;
-import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.entities.City;
-import fr.fms.distopia.entities.Movie;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

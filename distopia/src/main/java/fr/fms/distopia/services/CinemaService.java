@@ -15,13 +15,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CinemaService {
     private final CinemaRepository cinemaRepository;
+
     public Page<Cinema> getCinemas(CinemaSearch cinemaSearch) {
         return cinemaRepository.findCinemas(cinemaSearch.getKeyword(), cinemaSearch.getCity(), PageRequest.of(cinemaSearch.getPage(), cinemaSearch.getPageSize(), Sort.by("id")));
     }
-    public List<Cinema> findAll(){
+
+    public List<Cinema> findAll() {
         return cinemaRepository.findByDeleted(false);
     }
-    public Cinema findById(long id){
+
+    public Cinema findById(long id) {
         return cinemaRepository.findById(id).orElse(null);
     }
 

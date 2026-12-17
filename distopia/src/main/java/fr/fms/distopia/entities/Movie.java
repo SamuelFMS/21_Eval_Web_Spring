@@ -30,5 +30,5 @@ public class Movie {
     @OneToMany(mappedBy = "movie")
     @ToString.Exclude
     private Collection<CinemaSession> cinemaSessions;
-    private boolean deleted=false;
+    private boolean deleted = false;
 }

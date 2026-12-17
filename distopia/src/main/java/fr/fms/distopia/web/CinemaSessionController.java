@@ -1,7 +1,6 @@
 package fr.fms.distopia.web;
 
 import fr.fms.distopia.dto.CinemaSessionSearch;
-import fr.fms.distopia.entities.Cinema;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.services.CinemaService;
 import fr.fms.distopia.services.CinemaSessionService;
@@ -32,21 +31,21 @@ public class CinemaSessionController {
 
     @GetMapping("/cinema-session-form")
     public String cinemaSessionForm(Model model, @RequestParam(required = false) Long id, HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             CinemaSession cinemaSession = id == null ? new CinemaSession() : cinemaSessionService.findById(id);
             model.addAttribute("cinemaSession", cinemaSession);
             model.addAttribute("cinemas", cinemaService.findAll());
             model.addAttribute("movies", movieService.findAll());
             return "cinema-session-form";
-        }else {
+        } else {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
     }
 
     @PostMapping("/cinema-session-save")
     public String saveCinemaSession(Model model, @ModelAttribute @Valid CinemaSession cinemaSession, BindingResult bindingResult, HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
-            if(bindingResult.hasErrors()) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+            if (bindingResult.hasErrors()) {
                 model.addAttribute("cinemas", cinemaService.findAll());
                 model.addAttribute("movies", movieService.findAll());
                 return "cinema-session-form";
@@ -65,7 +64,7 @@ public class CinemaSessionController {
         model.addAttribute("cinemaSessionsSearch", cinemaSessionSearch);
         model.addAttribute("cinemas", cinemaService.findAll());
         model.addAttribute("movies", movieService.findAll());
-        return  "cinema-session";
+        return "cinema-session";
     }
 
     @PostMapping("/cinema-session-reservation")
@@ -78,7 +77,7 @@ public class CinemaSessionController {
 
     @PostMapping("delete-cinema-session")
     public String deleteCinema(@RequestParam Long cinemaSessionId, HttpSession session) {
-        if(session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
             CinemaSession cinemaSession = cinemaSessionService.findById(cinemaSessionId);
             cinemaSessionService.deleteCinemaSession(cinemaSession);
             return "redirect:/cinema-session";
