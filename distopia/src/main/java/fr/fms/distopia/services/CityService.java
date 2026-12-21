@@ -28,4 +28,8 @@ public class CityService {
     public City findById(long id) {
         return cityRepository.findById(id).orElse(null);
     }
+
+    public void saveCity(City city) {
+        cityRepository.save(city);
+    }
 }
