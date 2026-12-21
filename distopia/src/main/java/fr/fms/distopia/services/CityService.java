@@ -24,4 +24,8 @@ public class CityService {
     public Page<City> findAll(CitySearch citySearch) {
         return cityRepository.findByNameContains(citySearch.getKeyword(), PageRequest.of(citySearch.getPage(), citySearch.getPageSize(), Sort.by("id")));
     }
+
+    public City findById(long id) {
+        return cityRepository.findById(id).orElse(null);
+    }
 }
