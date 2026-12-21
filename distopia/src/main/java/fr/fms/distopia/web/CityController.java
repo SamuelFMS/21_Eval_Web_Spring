@@ -20,4 +20,17 @@ public class CityController {
         model.addAttribute("cities", cityService.findAll(citySearch));
         return "cities";
     }
+
+    @GetMapping("city-form")
+    public String cityForm(Model model,
+                            @RequestParam(required = false) Long id,
+                            HttpSession session) {
+        if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {
+            City city = id == null ? new City() : cityService.findById(id);
+            model.addAttribute("city", city);
+            return "city-form";
+        } else {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+    }
 }
