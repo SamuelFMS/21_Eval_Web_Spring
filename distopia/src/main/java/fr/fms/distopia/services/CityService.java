@@ -32,4 +32,13 @@ public class CityService {
     public void saveCity(City city) {
         cityRepository.save(city);
     }
+
+    public boolean deleteCity(long id) {
+        try {
+            cityRepository.deleteById(id);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
