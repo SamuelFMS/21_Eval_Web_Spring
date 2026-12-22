@@ -11,7 +11,7 @@
        th:if="${session.clientRole == 'ROLE_ADMIN'}">
         Créer une ville
     </a>
-    <div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
+    <div class="alert alert-danger auto-dismiss" th:if="${error != null}" th:text="${error}"></div>
     <form method="get" th:action="@{/cities}" class="row g-3 mb-4">
         <div class="col-md-10">
             <input type="text" name="keyword" class="form-control"
