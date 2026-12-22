@@ -49,7 +49,7 @@
                     <th>Ville</th>
                     <th>Début</th>
                     <th>Fin</th>
-                    <th>Places maximum</th>
+                    <th>Places restante</th>
                     <th></th>
                     <th th:if="${session.clientRole == 'ROLE_ADMIN'}"></th>
                     <th th:if="${session.clientRole == 'ROLE_ADMIN'}"></th>
@@ -63,7 +63,7 @@
                     <td th:text="${cs.cinema.city.name}"></td>
                     <td th:text="${#temporals.format(cs.startTime, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${#temporals.format(cs.endTime, 'dd/MM/yyyy HH:mm')}"></td>
-                    <td th:text="${cs.maxSeats}"></td>
+                    <td th:text="${cs.maxSeats-cs.getNumberOfSeats()}"></td>
                     <td><form th:action="@{/cinema-session-reservation}" method="post">
                         <input type="hidden" name="cinemaSessionId" th:value="${cs.id}">
                         <input type="hidden" name="page" th:value="${cinemaSessionSearch.page}">
