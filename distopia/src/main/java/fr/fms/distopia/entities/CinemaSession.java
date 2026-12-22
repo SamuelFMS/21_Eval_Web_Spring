@@ -39,4 +39,8 @@ public class CinemaSession {
     @ToString.Exclude
     private Collection<Reserved> reserveds;
     private boolean deleted = false;
+
+    public int getNumberOfSeats() {
+        return reserveds.size();
+    }
 }
