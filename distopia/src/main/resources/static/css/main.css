@@ -1,0 +1,17 @@
+.auto-dismiss {
+    animation: dismiss 0.5s ease 5s forwards;
+    /*
+    animation-name: dismiss;          Name of the @keyframes animation
+    animation-duration: 0.5s;         Animation lasts 0.5 seconds
+    animation-timing-function: ease;  Smooth acceleration and deceleration
+    animation-delay: 5s;              Wait 5 seconds before starting
+    animation-fill-mode: forwards;    Keep the final state of the animation
+     */
+}
+
+@keyframes dismiss {
+    to {
+        opacity: 0;
+        display: none;
+    }
+}
