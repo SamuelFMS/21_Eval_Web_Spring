@@ -27,7 +27,7 @@
             <div class="card-body">
                 <h4 class="mb-4">Informations de réservation</h4>
                 <form th:action="@{/reservation}" th:object="${reservation}" method="post">
-                    <input type="hidden" name="cinemaSessionId" th:value="${cinemaSession.id}">
+                    <input type="hidden" name="cinemaSession" th:value="${cinemaSession.id}">
                     <div class="mb-3">
                         <label for="email" class="form-label">Adresse e-mail</label>
                         <input type="email" id="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid" placeholder="exemple@email.fr">

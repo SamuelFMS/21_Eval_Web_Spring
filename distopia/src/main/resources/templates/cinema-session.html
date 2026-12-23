@@ -64,16 +64,9 @@
                     <td th:text="${#temporals.format(cs.startTime, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${#temporals.format(cs.endTime, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${cs.maxSeats-cs.getNumberOfSeats()}"></td>
-                    <td><form th:action="@{/cinema-session-reservation}" method="post">
-                        <input type="hidden" name="cinemaSessionId" th:value="${cs.id}">
-                        <input type="hidden" name="page" th:value="${cinemaSessionSearch.page}">
-                        <input type="hidden" name="pageSize" th:value="${cinemaSessionSearch.pageSize}">
-                        <input type="hidden" name="cinema" th:value="${cinemaSessionSearch.cinema?.id}">
-                        <input type="hidden" name="movie" th:value="${cinemaSessionSearch.movie?.id}">
-                        <button type="submit" class="btn btn-primary">
-                            Reserver
-                        </button>
-                    </form></td>
+                    <td>
+                        <a class="btn btn-primary" th:href="@{/reservate(id=${cs.id})}">Reserver</a>
+                    </td>
                     <td th:if="${session.clientRole == 'ROLE_ADMIN'}">
                         <a class="btn btn-outline-primary" th:href="@{/cinema-session-form(id=${cs.id})}">Modifier</a>
                     </td>

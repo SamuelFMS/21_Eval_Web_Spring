@@ -67,14 +67,6 @@ public class CinemaSessionController {
         return "cinema-session";
     }
 
-    @PostMapping("/cinema-session-reservation")
-    public String reservateCinemaSession(RedirectAttributes redirectAttributes, @ModelAttribute CinemaSessionSearch cinemaSessionSearch, @RequestParam Long cinemaSessionId, HttpSession session) {
-        CinemaSession cinemaSession = cinemaSessionService.findById(cinemaSessionId);
-        reservateService.reservate(cinemaSession, session);
-        redirectAttributes.addFlashAttribute("cinemaSessionSearch", cinemaSessionSearch);
-        return "redirect:/cinema-session";
-    }
-
     @PostMapping("delete-cinema-session")
     public String deleteCinema(@RequestParam Long cinemaSessionId, HttpSession session) {
         if (session.getAttribute("clientRole").equals("ROLE_ADMIN")) {

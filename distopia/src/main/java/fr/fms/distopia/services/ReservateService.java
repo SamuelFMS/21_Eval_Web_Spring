@@ -1,6 +1,7 @@
 package fr.fms.distopia.services;
 
 import fr.fms.distopia.dao.ReservedRepository;
+import fr.fms.distopia.dto.ReservationFormDto;
 import fr.fms.distopia.entities.CinemaSession;
 import fr.fms.distopia.entities.Client;
 import fr.fms.distopia.entities.Reserved;
@@ -14,15 +15,13 @@ public class ReservateService {
     private final ReservedRepository reservedRepository;
     private final ClientService clientService;
 
-    public void reservate(CinemaSession cinemaSession, HttpSession httpSession) {
+    public void reservate(ReservationFormDto reservationFormDto, HttpSession httpSession) {
         Object username = httpSession.getAttribute("clientUsername");
+        Client client = null;
         if (username != null) {
-            Client clientReservation = clientService.findByUser(username.toString());
-            Reserved reserved = new Reserved(null, cinemaSession, clientReservation);
-            reservedRepository.save(reserved);
-        } else {
-            Reserved reserved = new Reserved(null, cinemaSession, null);
-            reservedRepository.save(reserved);
+            client = clientService.findByUser(username.toString());
         }
+        Reserved reservation = new Reserved(null, reservationFormDto.getEmail(), reservationFormDto.getTarif(), reservationFormDto.getCinemaSession(), client);
+        reservedRepository.save(reservation);
     }
 }

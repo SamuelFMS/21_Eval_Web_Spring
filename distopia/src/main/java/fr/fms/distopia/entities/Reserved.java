@@ -17,6 +17,8 @@ public class Reserved {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String email;
+    private String tarif;
     @ManyToOne
     private CinemaSession cinemaSession;
     @ManyToOne
